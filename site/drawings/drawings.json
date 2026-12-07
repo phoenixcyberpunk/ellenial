@@ -393,6 +393,14 @@
    "usedIn": "present: app icon",
    "width": 512,
    "height": 512
+  },
+  {
+   "name": "puzzles",
+   "file": "https://ellenial.app/drawings/puzzles.png",
+   "shows": "Puzzles (a puzzle piece, lavender and indigo split diagonally)",
+   "usedIn": "puzzles: app icon",
+   "width": 512,
+   "height": 512
   }
  ]
 }

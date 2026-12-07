@@ -61,6 +61,8 @@ DRAWINGS = [
   ("split-dark", "Split (the same with light arrows, for a dark page)", "split: drawing on a dark page"),
   # present (9 Nov 2026): app icon drawing, on an apricot circle (#F6D2BF) on the tile
   ("present", "Present (a phone and a big screen, both with a tick, an arrow from one to the other)", "present: app icon"),
+  # puzzles (7 Dec 2026): app icon drawing, two-tone piece (sudoku now, chess later), straight on the cream tile
+  ("puzzles", "Puzzles (a puzzle piece, lavender and indigo split diagonally)", "puzzles: app icon"),
 ]
 THICKEN = {"wind": (13, (0x7F, 0xA9, 0x8E))}
 
