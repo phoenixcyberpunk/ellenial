@@ -20,6 +20,8 @@
 <link rel="alternate" hreflang="x-default" href="https://ellenial.app/">
 <!-- Picks the language before anything is drawn. Runs only on the phone; nothing is sent anywhere. -->
 <script src="/lang.js"></script>
+<link rel="stylesheet" href="/ellenial-settings.css">
+<script src="/ellenial-settings.js" defer></script>
 <link rel="preload" href="/fonts/fraunces-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -28,18 +30,18 @@
 </head>
 <body>
 
-<header class="wrap site-header">
-  <a href="#top" class="serif logo">Ellenial</a>
+<header class="wrap site-header app-head">
+  <!-- Two rows, the same in every Ellenial app (Ellen, 8–15 Dec 2026): name on top with a thin line under it,
+       then ☰ settings (language + theme) first. -->
+  <div class="es-row1"><a href="#top" class="serif logo">Ellenial</a></div>
+  <div class="es-row2"><span id="menuSlot" data-label="{{set_title}}" data-done="{{set_done}}" data-close="{{set_close}}" data-saved="{{set_saved}}" data-lang="{{set_lang}}" data-hint="{{set_hint}}" data-href-en="{{href_en}}" data-href-sv="{{href_sv}}" data-theme="{{theme_label}}" data-auto="{{theme_auto}}" data-light="{{theme_light}}" data-dark="{{theme_dark}}"></span>
   <nav class="nav" aria-label="{{nav_aria}}">
     <a href="#library">{{nav_library}}</a>
     <a href="#why">{{nav_why}}</a>
     <a href="#receipt">{{nav_receipt}}</a>
     <a href="#values">{{nav_values}}</a>
   </nav>
-  <nav class="lang" aria-label="Language / Språk">
-    <a href="{{href_en}}" lang="en" hreflang="en" data-lang="en" aria-label="English" {{current_en}}>EN</a>
-    <a href="{{href_sv}}" lang="sv" hreflang="sv" data-lang="sv" aria-label="Svenska" {{current_sv}}>SV</a>
-  </nav>
+  </div>
 </header>
 
 <main>
@@ -223,7 +225,6 @@
     <p>{{footer_counter}}</p>
     <p><a href="https://github.com/phoenixcyberpunk/ellenial">{{footer_code}}</a> · <a href="{{href_thanks}}">{{footer_thanks}}</a> · <a href="{{href_feedback}}">{{footer_feedback}}</a></p>
   </div>
-  <div class="ell-controls"><span id="themeSlot" data-label="{{theme_label}}" data-auto="{{theme_auto}}" data-light="{{theme_light}}" data-dark="{{theme_dark}}" data-hint="{{theme_auto_hint}}"></span></div>
 </footer>
 
 <script src="/app.js" defer></script>

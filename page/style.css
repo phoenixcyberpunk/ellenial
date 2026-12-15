@@ -118,3 +118,9 @@
   @keyframes fb-nudge { 0%,100% { transform:rotate(0); } 10% { transform:rotate(-12deg); } 20% { transform:rotate(10deg); } 30% { transform:rotate(0); } }
   @media (prefers-reduced-motion: reduce) { .fb-circle { animation:none; } }
   @media (max-width: 600px) { .fb-badge { margin-left:auto; } }
+
+  /* Two-row header (8–15 Dec 2026): rows from ellenial-settings.css. */
+  .site-header.app-head { flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:12px; }
+  .site-header .es-row2 { flex-wrap:wrap; }
+  .site-header .es-row2 .nav { order:0; width:auto; margin-left:0; }
+  .es-title { font-family:'Fraunces', Georgia, serif; }
