@@ -42,6 +42,18 @@ Ellen sees whether every Ellenial app is healthy on her own private dashboard, w
 - No keys to renew: the workflow uses GitHub's own token and the public Supabase key.
 - Changes to these files don't redeploy the site (`ignoreCommand` in `vercel.json`).
 
+## Files shared by every Ellenial app (25 Dec 2026)
+
+The ☰ settings sheet, the "?" help sheet and the Auto / Light / Dark switch are the same files in every app. Their originals live here, in `site/`:
+
+| File | What it is |
+| --- | --- |
+| `ellenial-theme.js` | Auto / Light / Dark, saved on the phone only |
+| `ellenial-settings.js`, `ellenial-settings.css` | The ☰ button and the Settings sheet |
+| `ellenial-help.js`, `ellenial-help.css` | The "?" button and the "How it works" sheet (this site doesn't use them itself; they live here so every original is in one place) |
+
+Each app keeps its own unchanged copy, because an app may only run scripts from its own address and must work offline. To change one: edit it here, then copy it unchanged into every app listed in `ops/check-shared-copies.mjs` (and bump `VERSION` in `sw.js` in the apps that have one). That script compares every app's copy with the original and runs every Monday morning (`.github/workflows/shared-copies.yml`); run it by hand with `node ops/check-shared-copies.mjs`.
+
 ## Drawings
 
 Ellen's hand-drawn icons (Procreate) live in one place for every Ellenial app: **ellenial.app/drawings** shows them all, `drawings.json` lists them for apps, and each is a 512 px PNG at `ellenial.app/drawings/<name>.png`. Originals (1024 px) and the build script are in `art/drawings`; run `python3 art/drawings/build.py` after adding or changing one. Other Ellenial sites can load them directly (they're served with `Cross-Origin-Resource-Policy: cross-origin`), or copy them in. The drawings are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (credit Ellen Nilsson / Ellenial, no commercial use, remixes under the same licence), separately from the AGPL-3.0 code.
