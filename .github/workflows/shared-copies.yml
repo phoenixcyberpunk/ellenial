@@ -1,0 +1,30 @@
+name: Shared copies
+
+# Every Monday morning: check that each Ellenial app still carries an unchanged copy of the
+# shared files (settings sheet, help sheet, theme switch). See ops/check-shared-copies.mjs.
+# A failed run means one copy was changed on its own: GitHub e-mails the owner.
+# Not run on every push on purpose: while a change is being copied out app by app, the copies
+# differ for a little while, and that is expected.
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ops
+            site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Compare every app's copy with the original
+        run: node ops/check-shared-copies.mjs
